@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/LoginFragment">
+
+    <!-- Login -->
+    <fragment
+        android:id="@+id/LoginFragment"
+        android:name="com.example.e_mess.LoginFragment"
+        tools:layout="@layout/login_page"
+        android:label="Login">
+        <action
+            android:id="@+id/action_LoginFragment_to_Dashboard"
+            app:destination="@id/Dashboard" />
+        <action
+            android:id="@+id/action_LoginFragment_to_SignUp"
+            app:destination="@id/SignUp" />
+    </fragment>
+
+    <!-- Sign Up -->
+    <fragment
+        android:id="@+id/SignUp"
+        android:name="com.example.e_mess.SignUp"
+        android:label="Sign Up"
+        tools:layout="@layout/sign_up">
+        <action
+            android:id="@+id/action_SignUp_to_LoginFragment"
+            app:destination="@id/LoginFragment" />
+    </fragment>
+
+    <!-- Dashboard (Home) -->
+    <fragment
+        android:id="@+id/Dashboard"
+        android:name="com.example.e_mess.Dashboard"
+        android:label="Dashboard"
+        tools:layout="@layout/dashboard" >
+        <action
+            android:id="@+id/action_Dashboard_to_attendanceFragment"
+            app:destination="@id/attendanceFragment" />
+    </fragment>
+
+    <!-- Attendance -->
+    <fragment
+        android:id="@+id/attendanceFragment"
+        android:name="com.example.e_mess.AttendanceFragment"
+        android:label="Attendance"
+        tools:layout="@layout/fragment_attendance" />
+
+    <!-- Buy -->
+    <fragment
+        android:id="@+id/buyFragment"
+        android:name="com.example.e_mess.BuyFragment"
+        android:label="Buy"
+        tools:layout="@layout/fragment_buy" />
+
+    <!-- Settings -->
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.e_mess.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_setting">
+        <action
+            android:id="@+id/action_settingsFragment_to_LoginFragment"
+            app:destination="@id/LoginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

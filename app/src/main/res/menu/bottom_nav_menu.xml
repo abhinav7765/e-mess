@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/Dashboard"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/attendanceFragment"
+        android:icon="@drawable/attendance"
+        android:title="Attendance" />
+
+    <item
+        android:id="@+id/buyFragment"
+        android:icon="@android:drawable/arrow_down_float"
+        android:title="Buy" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/setting"
+        android:title="Settings" />
+
+</menu>
