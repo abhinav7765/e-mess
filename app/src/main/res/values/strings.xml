@@ -1,11 +1,16 @@
 <resources>
-    <string name="app_name">E-Mess</string>
+    <string name="app_name">ShivShakti Food &amp; Caterers</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
+
+    <string name="batch_format">Batch: %1$s</string>
+    <string name="present_count">Present: %1$d</string>
+    <string name="absent_count">Absent: %1$d</string>
+    <string name="leave_count">Leave: %1$d</string>
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
@@ -33,6 +38,7 @@
         eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
         quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
         ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
+
         placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
         convallis.\n\n
         Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et

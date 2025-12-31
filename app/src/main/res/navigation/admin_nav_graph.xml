@@ -7,36 +7,109 @@
 
     <fragment
         android:id="@+id/adminDashboardFragment"
-        android:name="com.example.e_mess.AdminDashboardFragment"
-        android:label="Admin Dashboard"
-        tools:layout="@layout/fragment_admin_dashboard">
+        android:name="com.abhinav.shivshakti.AdminDashboardFragment"
+        android:label="fragment_admin_dashboard"
+        tools:layout="@layout/fragment_admin_dashboard" >
         <action
             android:id="@+id/action_adminDashboardFragment_to_adminLeaveRequestsFragment"
             app:destination="@id/adminLeaveRequestsFragment" />
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_adminFeedbacksFragment"
+            app:destination="@id/adminFeedbacksFragment" />
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_adminDashboardFragment_to_adminSubscriptionsFragment"
+            app:destination="@id/adminSubscriptionsFragment" />
     </fragment>
 
     <fragment
+        android:id="@+id/adminSubscriptionsFragment"
+        android:name="com.abhinav.shivshakti.AdminSubscriptionsFragment"
+        android:label="fragment_admin_subscriptions"
+        tools:layout="@layout/fragment_admin_subscriptions" />
+
+    <fragment
         android:id="@+id/adminLeaveRequestsFragment"
-        android:name="com.example.e_mess.AdminLeaveRequestsFragment"
-        android:label="Leave Requests"
+        android:name="com.abhinav.shivshakti.AdminLeaveRequestsFragment"
+        android:label="fragment_admin_leave_requests"
         tools:layout="@layout/fragment_admin_leave_requests" />
 
     <fragment
-        android:id="@+id/adminAttendanceFragment"
-        android:name="com.example.e_mess.AdminAttendanceFragment"
-        android:label="Admin Attendance"
-        tools:layout="@layout/fragment_admin_attendance" />
+        android:id="@+id/adminFeedbacksFragment"
+        android:name="com.abhinav.shivshakti.AdminFeedbacksFragment"
+        android:label="fragment_admin_feedbacks"
+        tools:layout="@layout/fragment_admin_feedbacks" />
+
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.abhinav.shivshakti.NotificationsFragment"
+        android:label="fragment_notifications"
+        tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/adminPaymentFragment"
-        android:name="com.example.e_mess.AdminPaymentFragment"
-        android:label="Admin Payment"
-        tools:layout="@layout/fragment_admin_payment" />
+        android:name="com.abhinav.shivshakti.AdminPaymentFragment"
+        android:label="fragment_admin_payment"
+        tools:layout="@layout/fragment_admin_payment" >
+        <action
+            android:id="@+id/action_adminPaymentFragment_to_adminAddPaymentFragment"
+            app:destination="@id/adminAddPaymentFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminAddPaymentFragment"
+        android:name="com.abhinav.shivshakti.AdminAddPaymentFragment"
+        android:label="fragment_admin_add_payment"
+        tools:layout="@layout/fragment_admin_add_payment" >
+        <argument
+            android:name="userId"
+            app:argType="string" />
+        <argument
+            android:name="locationId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminAttendanceFragment"
+        android:name="com.abhinav.shivshakti.AdminAttendanceFragment"
+        android:label="fragment_admin_attendance"
+        tools:layout="@layout/fragment_admin_attendance">
+        <action
+            android:id="@+id/action_adminAttendanceFragment_to_adminUserAttendanceFragment"
+            app:destination="@id/adminUserAttendanceFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminUserAttendanceFragment"
+        android:name="com.abhinav.shivshakti.AdminUserAttendanceFragment"
+        android:label="fragment_admin_user_attendance"
+        tools:layout="@layout/fragment_admin_user_attendance">
+        <argument
+            android:name="userId"
+            app:argType="string" />
+        <argument
+            android:name="locationId"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/adminSettingsFragment"
-        android:name="com.example.e_mess.AdminSettingsFragment"
-        android:label="Admin Settings"
-        tools:layout="@layout/fragment_admin_settings" />
+        android:name="com.abhinav.shivshakti.AdminSettingsFragment"
+        android:label="fragment_admin_settings"
+        tools:layout="@layout/fragment_admin_settings" >
+
+        <action
+            android:id="@+id/action_adminSettingsFragment_to_adminUpdateProfileFragment"
+            app:destination="@id/adminUpdateProfileFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminUpdateProfileFragment"
+        android:name="com.abhinav.shivshakti.AdminUpdateProfileFragment"
+        android:label="Update Profile"
+        tools:layout="@layout/fragment_admin_update_profile" />
 
 </navigation>

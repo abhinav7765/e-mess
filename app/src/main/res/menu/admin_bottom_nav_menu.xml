@@ -3,22 +3,22 @@
 
     <item
         android:id="@+id/adminDashboardFragment"
-        android:icon="@drawable/setting"
+        android:icon="@drawable/ic_home"
         android:title="Dashboard" />
 
     <item
         android:id="@+id/adminAttendanceFragment"
-        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:icon="@drawable/attendance"
         android:title="Attendance" />
 
     <item
         android:id="@+id/adminPaymentFragment"
-        android:icon="@android:drawable/ic_menu_send"
+        android:icon="@android:drawable/arrow_down_float"
         android:title="Payment" />
 
     <item
         android:id="@+id/adminSettingsFragment"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/setting"
         android:title="Settings" />
 
 </menu>

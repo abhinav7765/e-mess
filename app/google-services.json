@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "50264986904",
-    "project_id": "e-mess-test",
-    "storage_bucket": "e-mess-test.firebasestorage.app"
+    "project_number": "394174451034",
+    "project_id": "shivshakti-food-caterers",
+    "storage_bucket": "shivshakti-food-caterers.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:50264986904:android:a2d3bf29115530c9fe7a6d",
+        "mobilesdk_app_id": "1:394174451034:android:ded6a9e2c098ea7266b763",
         "android_client_info": {
-          "package_name": "com.example.e_mess"
+          "package_name": "com.abhinav.shivshakti"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "50264986904-ut2lah3ev2dsginhv5k5glpohp03ugv7.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCE4fa2y1LunE6HA1kHRp8VT-TbFPTjgQ0"
+          "current_key": "AIzaSyCl7YEQY8VN4EQbHOBF12-5wQHlRwKFuMs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "50264986904-ut2lah3ev2dsginhv5k5glpohp03ugv7.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

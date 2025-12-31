@@ -8,7 +8,7 @@
     <!-- Login -->
     <fragment
         android:id="@+id/LoginFragment"
-        android:name="com.example.e_mess.LoginFragment"
+        android:name="com.abhinav.shivshakti.LoginFragment"
         tools:layout="@layout/login_page"
         android:label="Login">
         <action
@@ -22,7 +22,7 @@
     <!-- Sign Up -->
     <fragment
         android:id="@+id/SignUp"
-        android:name="com.example.e_mess.SignUp"
+        android:name="com.abhinav.shivshakti.SignUp"
         android:label="Sign Up"
         tools:layout="@layout/sign_up">
         <action
@@ -33,32 +33,35 @@
     <!-- Dashboard (Home) -->
     <fragment
         android:id="@+id/Dashboard"
-        android:name="com.example.e_mess.Dashboard"
+        android:name="com.abhinav.shivshakti.Dashboard"
         android:label="Dashboard"
         tools:layout="@layout/dashboard" >
         <action
             android:id="@+id/action_Dashboard_to_attendanceFragment"
             app:destination="@id/attendanceFragment" />
+        <action
+            android:id="@+id/action_Dashboard_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
     </fragment>
 
     <!-- Attendance -->
     <fragment
         android:id="@+id/attendanceFragment"
-        android:name="com.example.e_mess.AttendanceFragment"
+        android:name="com.abhinav.shivshakti.AttendanceFragment"
         android:label="Attendance"
         tools:layout="@layout/fragment_attendance" />
 
     <!-- Buy -->
     <fragment
         android:id="@+id/buyFragment"
-        android:name="com.example.e_mess.BuyFragment"
+        android:name="com.abhinav.shivshakti.BuyFragment"
         android:label="Buy"
         tools:layout="@layout/fragment_buy" />
 
     <!-- Settings -->
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="com.example.e_mess.SettingsFragment"
+        android:name="com.abhinav.shivshakti.SettingsFragment"
         android:label="Settings"
         tools:layout="@layout/fragment_setting">
         <action
@@ -66,6 +69,22 @@
             app:destination="@id/LoginFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_settingsFragment_to_updateMyProfileFragment"
+            app:destination="@id/updateMyProfileFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/updateMyProfileFragment"
+        android:name="com.abhinav.shivshakti.UpdateMyProfileFragment"
+        android:label="Update Profile"
+        tools:layout="@layout/fragment_update_my_profile" />
+
+    <!-- Notifications -->
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.abhinav.shivshakti.NotificationsFragment"
+        android:label="Notifications"
+        tools:layout="@layout/fragment_notifications" />
 
 </navigation>

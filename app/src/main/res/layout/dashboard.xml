@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F4F8"
+    android:background="@color/colorBackground"
     android:padding="16dp">
 
     <!-- Welcome Text -->
@@ -12,173 +13,263 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Welcome, Abhinav!"
-        android:textColor="#333333"
+        android:textColor="@color/textColorPrimary"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Redesigned Mess Card -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/messCard"
-        android:layout_width="match_parent"
+    <!-- Notification Bell with Badge -->
+    <FrameLayout
+        android:id="@+id/notification_bell_container"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/tvWelcome"
+        app:layout_constraintBottom_toBottomOf="@id/tvWelcome"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/ivNotification"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/bell"
+            app:tint="@color/textColorPrimary" />
+
+        <TextView
+            android:id="@+id/notification_count_badge"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/notification_badge_background"
+            android:gravity="center"
+            android:textColor="@android:color/white"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="1"
+            tools:visibility="visible" />
+
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_marginTop="16dp"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="8dp"
-        app:layout_constraintTop_toBottomOf="@+id/tvWelcome">
+        app:layout_constraintTop_toBottomOf="@id/tvWelcome"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/card_gradient"
-            android:padding="20dp">
+            android:layout_height="wrap_content">
 
-            <!-- Profile Picture -->
-            <ImageView
-                android:id="@+id/photoImageView"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
-                android:background="@drawable/photo_border"
-                android:clipToOutline="true"
-                android:scaleType="centerCrop"
-                android:src="@mipmap/ic_launcher_round"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <!-- Student Name -->
-            <TextView
-                android:id="@+id/nameTextView"
-                android:layout_width="0dp"
+            <!-- Redesigned Mess Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/messCard"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:ellipsize="end"
-                android:singleLine="true"
-                android:text="Abhinav Singh"
-                android:textColor="@android:color/white"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toEndOf="@+id/photoImageView"
-                app:layout_constraintTop_toTopOf="@+id/photoImageView" />
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp"
+                app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Batch -->
-            <TextView
-                android:id="@+id/batchTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2025 Batch"
-                android:textColor="#E0E0E0"
-                android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="@+id/nameTextView"
-                app:layout_constraintTop_toBottomOf="@+id/nameTextView" />
-
-            <!-- Divider Line -->
-            <View
-                android:id="@+id/divider"
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="16dp"
-                android:background="#80FFFFFF" 
-                app:layout_constraintTop_toBottomOf="@+id/photoImageView"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
-
-            <!-- Info Section -->
-            <LinearLayout
-                android:id="@+id/infoSection"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical"
-                app:layout_constraintTop_toBottomOf="@+id/divider"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <!-- Room Number -->
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:background="@drawable/card_gradient"
+                    android:padding="16dp">
+
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@android:drawable/ic_dialog_info" 
-                        app:tint="@android:color/white"/>
+                        android:id="@+id/photoImageView"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/photo_border"
+                        android:clipToOutline="true"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/logo_shiv_shakti_round"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/nameTextView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/colorOnPrimary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@+id/daysRemainingTextView"
+                        app:layout_constraintStart_toEndOf="@+id/photoImageView"
+                        app:layout_constraintTop_toTopOf="@+id/photoImageView"
+                        tools:text="Abhinav Singh" />
+
+                    <TextView
+                        android:id="@+id/batchTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#E0E0E0"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="@id/nameTextView"
+                        app:layout_constraintTop_toBottomOf="@+id/nameTextView"
+                        tools:text="2025 Batch" />
+
+                    <TextView
+                        android:id="@+id/attendanceStatusTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/badge_background"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp"
+                        android:textColor="@color/colorOnPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="@+id/batchTextView"
+                        app:layout_constraintTop_toBottomOf="@+id/batchTextView"
+                        tools:text="Present" />
+
+                    <TextView
+                        android:id="@+id/subscriptionStatusTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBaseline_toBaselineOf="@+id/attendanceStatusTextView"
+                        app:layout_constraintStart_toEndOf="@+id/attendanceStatusTextView"
+                        tools:text="Subscribed" />
+
+                    <TextView
+                        android:id="@+id/daysRemainingTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/badge_background"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/textColorPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="15 days left" />
+
+                    <View
+                        android:id="@+id/divider"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="#80FFFFFF"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/attendanceStatusTextView" />
+
                     <TextView
                         android:id="@+id/roomTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Room: 101"
+                        android:layout_marginTop="12dp"
+                        android:drawableStart="@android:drawable/ic_dialog_info"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
                         android:textColor="#E0E0E0"
-                        android:textSize="16sp" />
-                </LinearLayout>
+                        android:textSize="14sp"
+                        app:drawableTint="@color/colorOnPrimary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/divider"
+                        tools:text="Room: 101" />
 
-                <!-- Mess Location -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@android:drawable/ic_dialog_map" 
-                        app:tint="@android:color/white"/>
                     <TextView
                         android:id="@+id/messLocationTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="GEC Madhubani"
+                        android:layout_marginTop="4dp"
+                        android:drawableStart="@android:drawable/ic_dialog_map"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
                         android:textColor="#E0E0E0"
-                        android:textSize="16sp" />
+                        android:textSize="14sp"
+                        app:drawableTint="@color/colorOnPrimary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/roomTextView"
+                        tools:text="GEC Madhubani" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/feedbackCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp"
+                app:layout_constraintTop_toBottomOf="@id/messCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@android:drawable/ic_dialog_email"
+                        app:tint="@color/colorPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="Got feedback? Let us know!"
+                        android:textColor="@color/textColorPrimary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_media_play"
+                        app:tint="@color/colorPrimary" />
+
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-            </LinearLayout>
-
-            <!-- Days Remaining Badge -->
+            <!-- Scrollable Food Section -->
             <TextView
-                android:id="@+id/daysRemainingTextView"
+                android:id="@+id/tvFoodHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/badge_background"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
-                android:text="15 days left"
-                android:textColor="#333333"
-                android:textSize="14sp"
+                android:layout_marginTop="24dp"
+                android:text="Meals"
+                android:textColor="@color/textColorPrimary"
+                android:textSize="20sp"
                 android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/feedbackCard" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/foodView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/tvFoodHeading"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.cardview.widget.CardView>
 
-    <!-- Scrollable Food Section -->
-    <TextView
-        android:id="@+id/tvFoodHeading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Today's Mess Menu"
-        android:textColor="#333333"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/messCard" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/foodView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvFoodHeading"
-        app:layout_constraintVertical_bias="0.0" />
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

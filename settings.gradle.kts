@@ -23,5 +23,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "E-Mess"
+rootProject.name = "ShivShakti_Food_And_Caterers"
 include(":app")

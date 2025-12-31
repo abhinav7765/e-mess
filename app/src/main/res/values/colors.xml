@@ -1,11 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand Colors -->
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryVariant">#3700B3</color>
+    <color name="colorSecondary">#03DAC6</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="textColorPrimary">#212121</color>
+    <color name="textColorSecondary">#757575</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorError">#B00020</color>
+
+    <!-- Gradients -->
+    <color name="gradient_start">#2c003e</color>
+    <color name="gradient_end">#5a007e</color>
+    <color name="card_gradient_start">#6a11cb</color>
+    <color name="card_gradient_end">#2575fc</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="blue">#536DFE</color>
-    <color name="purple_700">#7B1FA2</color>
-    <color name="purple_200">#CE93D8</color>
-    <color name="green">#00FF00</color>
-    <color name="red">#FF0000</color>
-    <color name="yellow">#FFF500</color>
+
+    <!-- Standard Attendance Colors -->
+    <color name="status_present">#4CAF50</color> <!-- Green -->
+    <color name="status_absent">#F44336</color>  <!-- Red -->
+    <color name="status_on_leave">#2196F3</color> <!-- Blue -->
+    <color name="status_pending">#FF9800</color>  <!-- Orange -->
+    <color name="status_holiday">#9C27B0</color> <!-- Purple -->
+    <color name="status_unmarked">#9E9E9E</color> <!-- Grey -->
+
+
+    <color name="colorSubscribed">#4CAF50</color>
+    <color name="colorUnsubscribed">#F44336</color>
 </resources>
