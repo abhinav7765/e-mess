@@ -80,6 +80,7 @@ class AdminSubscriptionsFragment : Fragment() {
                 filterUsersByBatch("All")
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Failed to fetch users: ${e.message}", Toast.LENGTH_SHORT).show()
+                Log.e("data", e.message.toString())
             } finally {
                 binding.progressBar.visibility = View.GONE
                 updateNoUsersMessage()

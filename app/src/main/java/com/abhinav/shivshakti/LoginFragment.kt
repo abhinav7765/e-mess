@@ -186,7 +186,7 @@ class LoginFragment : Fragment() {
                     val mobNo = document.getString("mobNo") ?: ""
                     val batch = document.getString("batch") ?: ""
                     val isHosteller = document.getBoolean("isHosteller") ?: false
-                    val roomNo = document.getString("roomNo") ?: ""
+                    val roomNo = document.getLong("roomNo")?.toString() ?: ""
 
                     sessionManager.saveLogin(email, role, locationId, name, mobNo, batch, isHosteller, roomNo)
                     navigateToDashboard(role)

@@ -158,17 +158,17 @@ class Dashboard : Fragment() {
                     val attendanceList = document.get("attendance") as? List<Map<String, Any>>
                     val todaysAttendance = attendanceList?.find { it["date"] == todayStr }
                     if (todaysAttendance != null) {
-                        val status = todaysAttendance["status"] as? String ?: "N/A"
+                        val status = todaysAttendance["status"] as? String ?: "unmarked"
                         updateAttendanceBadge(status)
                     } else {
-                        updateAttendanceBadge("N/A")
+                        updateAttendanceBadge("unmarked")
                     }
                 } else {
-                    updateAttendanceBadge("N/A")
+                    updateAttendanceBadge("unmarked")
                 }
             }
             .addOnFailureListener {
-                updateAttendanceBadge("N/A")
+                updateAttendanceBadge("unmarked")
             }
     }
 
@@ -180,6 +180,7 @@ class Dashboard : Fragment() {
             "absent" -> R.drawable.badge_absent
             "leave" -> R.drawable.badge_leave
             "holiday" -> R.drawable.badge_holiday
+            "unmarked" -> R.drawable.badge_unmarked
             else -> 0
         }
         if (badgeDrawable != 0) {
@@ -187,7 +188,11 @@ class Dashboard : Fragment() {
                 ContextCompat.getDrawable(requireContext(), badgeDrawable)
             binding.attendanceStatusTextView.visibility = View.VISIBLE
         } else {
-            binding.attendanceStatusTextView.visibility = View.GONE
+            // Fallback to a default unmarked status to prevent layout shifts
+            binding.attendanceStatusTextView.text = "Unmarked"
+            binding.attendanceStatusTextView.background =
+                ContextCompat.getDrawable(requireContext(), R.drawable.badge_unmarked)
+            binding.attendanceStatusTextView.visibility = View.VISIBLE
         }
     }
 
